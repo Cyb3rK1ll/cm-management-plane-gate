@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {"id":"lab-a","reachability":"internet","patch_status":"affected","patch_evidence":null,"logging_review":"pending"},
+    {"id":"lab-b","reachability":"internet","patch_status":"verified_fixed","patch_evidence":"SYNTHETIC-CHANGE-002","logging_review":"reviewed"},
+    {"id":"lab-c","reachability":"trusted_management","patch_status":"affected","patch_evidence":null,"logging_review":"reviewed"},
+    {"id":"lab-d","reachability":"unverified","patch_status":"unknown","patch_evidence":null,"logging_review":"unknown"},
+    {"id":"lab-e","reachability":"trusted_management","patch_status":"verified_fixed","patch_evidence":"SYNTHETIC-CHANGE-005","logging_review":"reviewed"},
+    {"id":"lab-f","reachability":"trusted_management","patch_status":"verified_fixed","patch_evidence":"SYNTHETIC-CHANGE-006","logging_review":"reviewed"}
+  ]
+}

@@ -1,0 +1,9 @@
+flowchart LR
+  U[Operador autorizado] --> A[Acceso de gestión con identidad y MFA]
+  A --> F[Política de segmentación]
+  F --> M[vCenter / plano de gestión privado]
+  M --> H[Hosts y cargas gestionados]
+  M --> L[Registro centralizado]
+  I[Internet / red de usuarios] -. sin acceso directo .-> F
+  E[Inventario normalizado offline] --> P[Gate de evidencia]
+  P --> R[Reporte / pipeline]
