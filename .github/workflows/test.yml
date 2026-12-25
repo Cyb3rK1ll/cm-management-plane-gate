@@ -17,4 +17,4 @@ jobs:
           python audit.py examples/inventory-compliant.json
           rc=0
           python audit.py examples/inventory.json || rc=$?
-          test "$rc" -eq 2
+          test "$rc" -eq 10

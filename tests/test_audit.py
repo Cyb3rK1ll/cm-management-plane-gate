@@ -1,5 +1,7 @@
 import copy
-import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 from audit import audit, read_json
@@ -40,5 +42,19 @@ class TestPolicy(unittest.TestCase):
     def test_invalid_enum(self):
         self.inv["assets"][0]["patch_status"]="probably_ok"
         with self.assertRaises(ValueError):audit(self.inv)
+
+class TestExitCodes(unittest.TestCase):
+    def run_cli(self,*args):
+        return subprocess.run([sys.executable,str(ROOT/"audit.py"),*args],capture_output=True,text=True)
+    def test_blocked_and_pass(self):
+        self.assertEqual(self.run_cli(str(ROOT/"examples/inventory.json")).returncode,10)
+        self.assertEqual(self.run_cli(str(ROOT/"examples/inventory-compliant.json")).returncode,0)
+    def test_bad_usage_is_not_a_result(self):
+        for args in ((),("a.json","--ouput","b"),("missing.json",)):
+            r=self.run_cli(*args);self.assertEqual(r.returncode,3,args);self.assertEqual(r.stdout,"")
+    def test_deeply_nested_input(self):
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/"deep.json";f.write_text("["*60000,encoding="utf-8")
+            self.assertEqual(self.run_cli(str(f)).returncode,3)
 
 if __name__=="__main__":unittest.main()
