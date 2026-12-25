@@ -4,6 +4,8 @@
 
 Un plano de gestión de infraestructura no debería depender exclusivamente de que su software esté parcheado. Este laboratorio convierte tres controles independientes (alcance de red, estado de parche verificado y revisión de registros) en una política repetible, sin explotar vulnerabilidades ni conectarse a infraestructura.
 
+Acompaña al artículo [Cuando el plano de gestión se convierte en el problema](https://www.claumagagnotti.com/articulos/vcenter-plano-de-gestion/).
+
 ## Ejecutar
 
 Requiere Python 3.10+; no hay dependencias, cuentas cloud ni infraestructura. No hay llamadas de red, costos cloud ni teardown.
@@ -61,4 +63,4 @@ No insertar IPs, hostnames reales, credenciales, logs privados ni identificadore
 - CISA, incorporación a KEV (15/12/2026): https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog
 - Cal-CSIC, CAL-CSIC-202612-A-015 (16/12/2026): https://www.caloes.ca.gov/wp-content/uploads/CSIC_Cyber_Advisory_Authentication-Bypass-Vulnerability-in-Broadcom-VMware-vCenter-Server.pdf
 
-Acompaña al artículo «Cuando el plano de gestión se convierte en el problema», de Cuaderno de campo (www.claumagagnotti.com). Licencia MIT: ver [LICENSE](LICENSE).
+Licencia MIT: ver [LICENSE](LICENSE).
