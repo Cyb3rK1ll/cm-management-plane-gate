@@ -9,6 +9,8 @@ FIELDS = {"id", "reachability", "patch_status", "patch_evidence", "logging_revie
 REACHABILITY = {"internet", "trusted_management", "unverified"}
 PATCH = {"affected", "verified_fixed", "unknown"}
 LOGGING = {"reviewed", "pending", "unknown"}
+# 1 and 2 are taken: Python uses them for a crash, a missing script or a bad command line.
+EXIT_PASS, EXIT_INVALID, EXIT_BLOCKED = 0, 3, 10
 
 def unique_pairs(pairs):
     result = {}
@@ -59,8 +61,13 @@ def audit(inventory):
     passed = sum(r["decision"] == "PASS" for r in rows)
     return {"schema_version":1,"total":len(rows),"passed":passed,"blocked":len(rows)-passed,"decision":"BLOCK" if passed!=len(rows) else "PASS","assets":rows}
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(EXIT_INVALID, f"INVALID USAGE: {message}\n")
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=Parser(description=__doc__)
     parser.add_argument("inventory", help="Normalized inventory JSON, synthetic by default in this lab")
     parser.add_argument("--output",help="Write a JSON report instead of stdout")
     args=parser.parse_args()
@@ -69,10 +76,10 @@ def main():
         data=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
         if args.output: Path(args.output).write_text(data,encoding="utf-8")
         else: print(data,end="")
-        return 2 if report["blocked"] else 0
-    except (OSError,ValueError,TypeError,KeyError) as exc:
+        return EXIT_BLOCKED if report["blocked"] else EXIT_PASS
+    except (OSError,ValueError,TypeError,KeyError,RecursionError) as exc:
         print(f"INVALID INPUT: {exc}",file=sys.stderr)
-        return 3
+        return EXIT_INVALID
 
 if __name__=="__main__":
     raise SystemExit(main())
