@@ -22,7 +22,7 @@ python3 audit.py examples/inventory-compliant.json
 | --- | --- |
 | 0 | Todos los registros están conformes |
 | 10 | Uno o más registros bloqueados |
-| 3 | Entrada inválida o comando mal escrito |
+| 3 | Entrada inválida, comando mal escrito o reporte que no se pudo escribir |
 | Otro | El programa no llegó a evaluar. No tomarlo como resultado |
 
 Los resultados de ejemplo no constituyen datos de campo ni una medición de prevalencia. La actualización efectiva debe contrastarse manualmente con la matriz del proveedor; el gate evalúa afirmaciones normalizadas, no detecta CVE, verifica una versión real, escanea redes ni demuestra ausencia de compromiso.
@@ -43,14 +43,14 @@ flowchart LR
   P --> R[Reporte / pipeline]
 ```
 
- El gate offline consume únicamente un inventario autorizado y minimizado. La red de gestión se mantiene privada y separada de redes de usuario; el acceso administrativo viene por un canal controlado, y la revisión de registros es independiente. La segmentación no sustituye el parche. Adaptar mandatoriamente a flujos y requisitos del fabricante; no aplicar reglas genéricas a producción.
+El gate offline consume únicamente un inventario autorizado y minimizado. La red de gestión se mantiene privada y separada de redes de usuario; el acceso administrativo viene por un canal controlado, y la revisión de registros es independiente. La segmentación no sustituye el parche. Hay que adaptarla a los flujos y requisitos del fabricante; no aplicar estas reglas genéricas en producción.
 
 ## Datos y configuración
 
 - `examples/inventory.json`: seis activos inventados, cuatro bloqueados y dos conformes.
 - `examples/inventory-compliant.json`: un activo sintético conforme.
 - `audit.py`: evaluación de política con salida JSON y códigos utilizables en CI.
-- `tests/`: pruebas offline. `.github/workflows/test.yml` es CI opcional al publicar el repo.
+- `tests/`: pruebas offline. `.github/workflows/test.yml` corre las mismas pruebas en cada push y pull request.
 
 No insertar IPs, hostnames reales, credenciales, logs privados ni identificadores de clientes en un repo público. Trabajar con inventario real exclusivamente en entornos autorizados. No usar este gate como certificación ni sustituto de proceso de respuesta a incidentes.
 

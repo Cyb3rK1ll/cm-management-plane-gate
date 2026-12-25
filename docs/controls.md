@@ -2,7 +2,7 @@
 
 | Control | Política de referencia | Evidencia para revisión |
 | --- | --- | --- |
-| Segmentación | Sin rutas directas desde Internet ni red de usuarios hacia el plano de gestión; allowlist por identidad y flujos necesarios | Revisión de reglas, rutas y acceso desde segmentos autorizados |
+| Segmentación | Sin rutas directas desde Internet ni red de usuarios hacia el plano de gestión; allowlist por identidad y flujos necesarios | Revisión de reglas y rutas; prueba de que se llega desde los segmentos autorizados y no desde los demás |
 | Identidad | Acceso administrativo mediante canal dedicado y MFA cuando esté soportado | Política y revisión de grupos de administración |
 | Parche | Estado contrastado contra el último aviso de Broadcom, no solo contra VMSA-2026-0011; producto y build exactos | Registro de cambio, versión efectiva y fuente |
 | Registros | Revisión del período de exposición; centralización y retención según política | Registro de revisión y derivación a IR si corresponde |
